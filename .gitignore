@@ -1,0 +1,12 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+media/
+manim/output/
+.DS_Store
+*.egg-info/
+.venv/
+venv/
