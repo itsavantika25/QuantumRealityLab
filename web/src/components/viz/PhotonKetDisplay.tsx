@@ -10,9 +10,9 @@ import {
 import { useLabStore } from "../../store/labStore";
 import { vizColor } from "../../theme/vizColors";
 
-const XY_COLOR = "#e6edf3";
-const DIR_COLOR = "#e879f9";
-const POL_COLOR = "#fb923c";
+const XY_COLOR = "#F1F5F9";
+const DIR_COLOR = "#0D9488";
+const POL_COLOR = "#FB7185";
 
 const VIEW_MODES: { id: KetViewMode; label: string }[] = [
   { id: "polar", label: "Polar" },

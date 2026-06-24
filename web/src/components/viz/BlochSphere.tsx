@@ -27,8 +27,11 @@ function BlochScene({ bloch, colorblind }: { bloch: BlochVector; colorblind: boo
     <>
       <ambientLight intensity={0.5} />
       <directionalLight position={[2, 3, 2]} intensity={0.6} />
+      <Sphere args={[1, 32, 32]}>
+        <meshStandardMaterial color="#1E293B" transparent opacity={0.12} />
+      </Sphere>
       <Sphere args={[1, 24, 24]}>
-        <meshStandardMaterial color="#111118" transparent opacity={0.25} wireframe />
+        <meshStandardMaterial color="#334155" transparent opacity={0.45} wireframe />
       </Sphere>
       <Line points={equator} color={equatorColor} lineWidth={1} transparent opacity={0.4} />
       <Line points={[[0, 0, 0], statePoint]} color={stateColor} lineWidth={2} />

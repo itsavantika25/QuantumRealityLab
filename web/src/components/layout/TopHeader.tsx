@@ -12,15 +12,10 @@ export function TopHeader() {
   return (
     <header className="glass flex shrink-0 items-center justify-between gap-4 px-5 py-3">
       <div className="min-w-0">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-lab-primary">
-          Quantum Reality Lab
+        <p className="font-headline text-[13px] font-medium tracking-widest text-lab-primary uppercase">
+          Quantum Lab Simulator
         </p>
-        <p className="truncate text-xs text-lab-muted">Explore · Experiment · Understand</p>
       </div>
-
-      <p className="hidden text-[10px] text-lab-muted md:block">
-        Switch experiments using the bar at the bottom
-      </p>
 
       <div className="flex items-center gap-3">
         <label className="hidden items-center gap-2 sm:flex">
@@ -37,8 +32,8 @@ export function TopHeader() {
             ))}
           </select>
         </label>
-        <label className="hidden items-center gap-1 sm:flex">
-          <input type="checkbox" checked={colorblindMode} onChange={(e) => setColorblindMode(e.target.checked)} />
+        <label className="hidden items-center gap-1.5 sm:flex">
+          <input type="checkbox" className="lab-checkbox" checked={colorblindMode} onChange={(e) => setColorblindMode(e.target.checked)} />
           <span className="text-[10px] text-lab-muted">CB-safe</span>
         </label>
         <button type="button" className="btn-ghost" onClick={toggleAssistant} aria-label="Help">

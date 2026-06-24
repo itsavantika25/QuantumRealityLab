@@ -55,7 +55,7 @@ export function InterferenceChart({ currentPhi, colorblind }: Props) {
       .attr("transform", `translate(0,${height - m.bottom})`)
       .call(d3.axisBottom(x).ticks(4).tickFormat((d) => `${(Number(d) / Math.PI).toFixed(1)}π`))
       .selectAll("text")
-      .attr("fill", "#8b949e")
+      .attr("fill", "#64748B")
       .style("font-size", "9px");
 
     svg
@@ -63,7 +63,7 @@ export function InterferenceChart({ currentPhi, colorblind }: Props) {
       .attr("transform", `translate(${m.left},0)`)
       .call(d3.axisLeft(y).ticks(4).tickFormat(d3.format(".0%")))
       .selectAll("text")
-      .attr("fill", "#8b949e");
+      .attr("fill", "#64748B");
   }, [currentPhi, cb, d0Color, d1Color, curve]);
 
   return (

@@ -47,7 +47,7 @@ export function MziGridBench({
   return (
     <svg
       viewBox="0 0 720 400"
-      className="h-full w-full"
+      className="h-full w-full bg-lab-bg"
       role="img"
       aria-label="Mach-Zehnder optical grid"
     >
@@ -56,8 +56,8 @@ export function MziGridBench({
           <circle cx={2} cy={2} r={1} fill="rgba(255,255,255,0.07)" />
         </pattern>
       </defs>
-      <rect width={720} height={400} fill="#0a0a12" />
-      <rect width={720} height={400} fill="url(#dotGrid)" />
+
+      <rect x="-100%" y="-100%" width="300%" height="300%" fill="url(#dotGrid)" />
 
       <path
         d={polyline(UPPER_ARM)}
@@ -93,12 +93,12 @@ export function MziGridBench({
       )}
 
       <polygon points="40,200 55,190 55,210" fill={c.source} />
-      <text x={36} y={225} fill="#8b949e" fontSize={9}>
+      <text x={36} y={225} fill="#64748B" fontSize={9}>
         source
       </text>
 
       <rect x={125} y={185} width={30} height={30} fill="rgba(136,153,170,0.5)" transform="rotate(45 140 200)" stroke="#8899aa" />
-      <text x={140} y={168} textAnchor="middle" fill="#8b949e" fontSize={8}>
+      <text x={140} y={168} textAnchor="middle" fill="#64748B" fontSize={8}>
         BS₁
       </text>
 
@@ -113,11 +113,11 @@ export function MziGridBench({
           onPhaseShifterClick?.();
         }}
       >
-        <rect x={365} y={318} width={30} height={24} rx={4} fill="rgba(0,242,255,0.12)" stroke={c.primary} strokeWidth={1} />
-        <text x={380} y={334} textAnchor="middle" fill={c.primary} fontSize={10} fontFamily="JetBrains Mono, monospace">
+        <rect x={365} y={318} width={30} height={24} rx={4} fill="rgba(253,224,71,0.08)" stroke={c.primary} strokeWidth={1} />
+        <text x={380} y={334} textAnchor="middle" fill={c.primary} fontSize={10} fontFamily="IBM Plex Mono, monospace">
           {lambda.toFixed(2)}λ
         </text>
-        <text x={380} y={352} textAnchor="middle" fill="#8b949e" fontSize={8}>
+        <text x={380} y={352} textAnchor="middle" fill="#64748B" fontSize={8}>
           click to adjust phase
         </text>
       </g>
@@ -125,7 +125,7 @@ export function MziGridBench({
       {secondBS && (
         <>
           <rect x={365} y={185} width={30} height={30} fill="rgba(136,153,170,0.5)" transform="rotate(45 380 200)" stroke="#8899aa" />
-          <text x={380} y={168} textAnchor="middle" fill="#8b949e" fontSize={8}>
+          <text x={380} y={168} textAnchor="middle" fill="#64748B" fontSize={8}>
             BS₂
           </text>
         </>

@@ -43,7 +43,7 @@ export function ProbabilityBars({ labels, amplitudes, colorblind }: Props) {
       .attr("transform", `translate(0,${height - margin.bottom})`)
       .call(d3.axisBottom(x).tickSize(0))
       .selectAll("text")
-      .attr("fill", "#94a3b8")
+      .attr("fill", "#64748B")
       .style("font-size", "11px");
 
     svg
@@ -51,7 +51,7 @@ export function ProbabilityBars({ labels, amplitudes, colorblind }: Props) {
       .attr("transform", `translate(${margin.left},0)`)
       .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(".0%")))
       .selectAll("text")
-      .attr("fill", "#94a3b8");
+      .attr("fill", "#64748B");
   }, [labels, amplitudes, colorblind]);
 
   return (

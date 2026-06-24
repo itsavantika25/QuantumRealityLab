@@ -91,7 +91,7 @@ function Bench({ phi, secondBS, progress, colorblind }: Props) {
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
         <planeGeometry args={[8, 5]} />
-        <meshStandardMaterial color="#111118" />
+        <meshStandardMaterial color="#0F172A" />
       </mesh>
 
       <Line points={upperArm} color={c.pathUpper} lineWidth={2} transparent opacity={0.4 + 0.5 * p0} />
@@ -107,7 +107,7 @@ function Bench({ phi, secondBS, progress, colorblind }: Props) {
         <coneGeometry args={[0.14, 0.32, 16]} />
         <meshStandardMaterial color={c.source} emissive={c.source} emissiveIntensity={0.45} />
       </mesh>
-      <Text position={[src[0] - 0.35, src[1] - 0.25, src[2]]} fontSize={0.08} color="#8b949e">
+      <Text position={[src[0] - 0.35, src[1] - 0.25, src[2]]} fontSize={0.08} color="#64748B">
         source
       </Text>
 
@@ -170,7 +170,7 @@ export function MziBench3D(props: Props) {
   return (
     <div className="canvas-3d h-full w-full">
       <Canvas camera={{ position: [0, 2.8, 7.2], fov: 42 }}>
-        <color attach="background" args={["#0a0a0f"]} />
+        <color attach="background" args={["#0F172A"]} />
         <Bench {...props} />
       </Canvas>
     </div>

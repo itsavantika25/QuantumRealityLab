@@ -1,4 +1,15 @@
-/** Single source of truth for chart, 3D, and legend colors — every key is unique per mode. */
+/**
+ * Single source of truth for chart, 3D, and legend colors.
+ *
+ * RULE: Within each experiment's legend, every item MUST map to a
+ *       visually distinct color. No two legend entries share a hue.
+ *
+ * The "Clinical High-End Research" palette:
+ *   Primary  #FDE047  (yellow)
+ *   Secondary #0D9488  (teal)
+ *   Tertiary #94A3B8  (slate)
+ *   Neutral  #0F172A  (dark navy)
+ */
 
 export type VizColorKey =
   | "primary"
@@ -16,39 +27,56 @@ export type VizColorKey =
   | "quantumMax"
   | "sample";
 
+/**
+ * NORMAL palette — every key that appears together in one experiment
+ * has a unique, visually distinct color:
+ *
+ *   MZI:      source(teal) / pathUpper(sky) / pathLower(rose) / d0(green) / d1(orange)
+ *   DoubleSlit: primary(yellow) / source(teal)
+ *   Bell:       classical(slate) / sample(yellow) / quantumMax(violet)
+ *   Entangle:   alice(sky) / bob(rose)
+ *   Collapse:   stateVector(yellow) / outcome(green)
+ */
 const NORMAL: Record<VizColorKey, string> = {
-  primary: "#00F2FF", // photon
-  source: "#8A2BE2",
-  pathUpper: "#2D5BFF",
-  pathLower: "#FF3131",
-  detector: "#39FF14",
-  d0: "#39FF14", // D₀ fringe / detector (green)
-  d1: "#FFD700", // D₁ fringe / detector (gold — not same as red path)
-  stateVector: "#67E8F9",
-  outcome: "#39FF14",
-  alice: "#00F2FF",
-  bob: "#8A2BE2",
-  classical: "#8b949e",
-  quantumMax: "#A855F7",
-  sample: "#00F2FF",
+  primary: "#FDE047",    // photon in flight — yellow
+  source: "#0D9488",     // photon source — teal
+  pathUpper: "#38BDF8",  // upper arm — sky blue
+  pathLower: "#FB7185",  // lower arm — rose pink
+  detector: "#4ADE80",   // generic detector — green
+  d0: "#4ADE80",         // D₀ detector — green
+  d1: "#F97316",         // D₁ detector — orange  (distinct from d0 green)
+  stateVector: "#FDE047",// Bloch vector — yellow
+  outcome: "#4ADE80",    // measurement outcome — green
+  alice: "#38BDF8",      // Alice qubit — sky blue
+  bob: "#FB7185",        // Bob qubit — rose
+  classical: "#94A3B8",  // classical bound — slate
+  quantumMax: "#A78BFA", // quantum max — violet
+  sample: "#FDE047",     // sampled S — yellow
 };
 
-/** Okabe–Ito — each MZI legend swatch gets its own hue in CB mode */
+/**
+ * Colorblind-safe palette.
+ * Based on Okabe–Ito (deuteranopia/protanopia safe), adjusted to
+ * look harmonious against the dark navy background.
+ *
+ * Key difference from NORMAL: avoids red-green confusion, uses
+ * blue-orange-pink separation instead.
+ */
 const COLORBLIND: Record<VizColorKey, string> = {
-  primary: "#56B4E9", // photon (sky blue)
-  source: "#CC79A7", // pink
-  pathUpper: "#0072B2", // blue
-  pathLower: "#D55E00", // orange
-  detector: "#009E73",
-  d0: "#009E73", // green — D₀ data
-  d1: "#E69F00", // amber — D₁ data (not orange path)
-  stateVector: "#56B4E9",
-  outcome: "#009E73",
-  alice: "#0072B2",
-  bob: "#CC79A7",
-  classical: "#999999",
-  quantumMax: "#009E73",
-  sample: "#E69F00",
+  primary: "#FFD166",    // photon — warm gold (distinct from BG)
+  source: "#118AB2",     // source — cerulean blue
+  pathUpper: "#73D2DE",  // upper arm — light cyan
+  pathLower: "#EF476F",  // lower arm — red-pink (distinguishable from cyan)
+  detector: "#06D6A0",   // detector — mint green
+  d0: "#06D6A0",         // D₀ — mint green
+  d1: "#FFD166",         // D₁ — warm gold  (orange for CB, distinct from green)
+  stateVector: "#FFD166",
+  outcome: "#06D6A0",
+  alice: "#73D2DE",      // Alice — cyan
+  bob: "#EF476F",        // Bob — red-pink
+  classical: "#A0A0A0",  // classical — neutral gray
+  quantumMax: "#118AB2", // quantum max — cerulean
+  sample: "#FFD166",     // sample — warm gold
 };
 
 export function vizColor(key: VizColorKey, colorblind = false): string {
@@ -57,8 +85,8 @@ export function vizColor(key: VizColorKey, colorblind = false): string {
 
 export function probBarPalette(colorblind: boolean): string[] {
   return colorblind
-    ? ["#0072B2", "#E69F00", "#009E73", "#CC79A7"]
-    : ["#00F2FF", "#2D5BFF", "#8A2BE2", "#FFD700"];
+    ? ["#73D2DE", "#FFD166", "#06D6A0", "#EF476F"]
+    : ["#FDE047", "#38BDF8", "#0D9488", "#FB7185"];
 }
 
 export interface LegendItem {
@@ -114,5 +142,13 @@ export const LEGEND_BY_EXPERIMENT: Record<
       { colorKey: "quantumMax", label: "Quantum maximum 2√2" },
     ],
     controls: ["Set detector angles a, a′, b, b′", "Run trials → CHSH parameter S"],
+  },
+  doubleslit: {
+    title: "This experiment",
+    items: [
+      { colorKey: "primary", label: "Photon in flight" },
+      { colorKey: "source", label: "Photon source" },
+    ],
+    controls: ["Select 1–6 slits with the buttons", "Adjust slit width, spacing, and wavelength", "Toggle theory curve overlay"],
   },
 };

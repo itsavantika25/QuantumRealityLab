@@ -27,6 +27,12 @@ export const EXPERIMENTS: ExperimentMeta[] = [
     icon: "⬡",
   },
   {
+    id: "doubleslit",
+    title: "Multi-Slit Diffraction",
+    subtitle: "N-slit interference: I(θ) ∝ [sin(Nβ)/(N sinβ)]²",
+    icon: "≡",
+  },
+  {
     id: "entanglement",
     title: "Quantum Entanglement",
     subtitle: "Polarization-entangled photons |5→H 13↑H⟩ + |5→V 13↑V⟩",
@@ -95,6 +101,23 @@ export const LEARNING_CONTENT: Record<
         "Full unitary U = H · diag(1,e^{iφ}) · H. Delayed-choice mode labels the setup as an educational model of Wheeler’s thought experiment — not a literal retrocausal claim.",
     },
   },
+  doubleslit: {
+    beginner: {
+      summary: "Photons go through slits one at a time — but still make an interference pattern.",
+      detail:
+        "Each photon is detected as a single dot on the screen. After many photons, the dots cluster into bright and dark fringes. Adding more slits sharpens the bright spots — this is diffraction.",
+    },
+    advanced: {
+      summary: "N-slit Fraunhofer diffraction: principal maxima narrow as 1/N.",
+      detail:
+        "The intensity pattern combines a single-slit envelope [sin α / α]² with an N-slit interference factor [sin(Nβ)/(N sin β)]². Between principal maxima, (N−2) secondary maxima appear.",
+    },
+    research: {
+      summary: "Fraunhofer limit of N-slit amplitude summation.",
+      detail:
+        "Amplitude ψ(θ) = Σₖ exp(ikd sinθ · 2π/λ) · sinc(πa sinθ/λ). Far-field intensity recovers the diffraction grating equation d sinθ = mλ. Single-photon detection demonstrates wave-particle complementarity.",
+    },
+  },
   entanglement: {
     beginner: {
       summary: "Two qubits share one joint state — not a hidden wire.",
@@ -156,5 +179,11 @@ export const ASSISTANT_HINTS: Record<ExperimentId, string[]> = {
     "Use optimal CHSH angles for maximum violation S ≈ 2.828.",
     "Run more trials to watch S converge from noise toward 2√2.",
     "Compare the live histogram with the classical bound at |S| = 2.",
+  ],
+  doubleslit: [
+    "Choose different slit counts to see how the pattern changes.",
+    "With 1 slit, you get pure diffraction; with 2, classic Young's fringes appear.",
+    "Increasing N sharpens principal maxima — the basis of a diffraction grating.",
+    "Each dot is one photon detection. The wave pattern emerges statistically.",
   ],
 };

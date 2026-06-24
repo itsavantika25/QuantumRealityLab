@@ -4,6 +4,7 @@ export type ExperimentId =
   | "superposition"
   | "collapse"
   | "mzi"
+  | "doubleslit"
   | "entanglement"
   | "bell";
 

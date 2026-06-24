@@ -5,6 +5,7 @@ const SHORT: Record<ExperimentId, string> = {
   superposition: "Superposition",
   collapse: "Collapse",
   mzi: "Mach–Zehnder",
+  doubleslit: "Multi-Slit",
   entanglement: "Entanglement",
   bell: "Bell Inequality",
 };

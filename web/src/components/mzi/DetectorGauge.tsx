@@ -32,10 +32,10 @@ export function DetectorGauge({ label, probability, color, x, y, clicks, showCli
         strokeLinecap="round"
         transform="rotate(-90)"
       />
-      <text textAnchor="middle" dominantBaseline="middle" fill="#e6edf3" fontSize={11} fontFamily="JetBrains Mono, monospace">
+      <text textAnchor="middle" dominantBaseline="middle" fill="#F1F5F9" fontSize={11} fontFamily="IBM Plex Mono, monospace">
         {showClicks && clicks !== undefined ? clicks : `${pct}%`}
       </text>
-      <text textAnchor="middle" y={r + 16} fill="#8b949e" fontSize={10}>
+      <text textAnchor="middle" y={r + 16} fill="#64748B" fontSize={10}>
         {label}
       </text>
     </g>

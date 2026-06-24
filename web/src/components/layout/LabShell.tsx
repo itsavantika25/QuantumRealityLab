@@ -19,6 +19,9 @@ const MZIExperiment = lazy(() =>
 const EntanglementExperiment = lazy(() =>
   import("../experiments/EntanglementExperiment").then((m) => ({ default: m.EntanglementExperiment }))
 );
+const DoubleSlitExperiment = lazy(() =>
+  import("../experiments/DoubleSlitExperiment").then((m) => ({ default: m.DoubleSlitExperiment }))
+);
 const BellExperiment = lazy(() =>
   import("../experiments/BellExperiment").then((m) => ({ default: m.BellExperiment }))
 );
@@ -32,6 +35,8 @@ function ExperimentView() {
       return <CollapseExperiment />;
     case "mzi":
       return <MZIExperiment />;
+    case "doubleslit":
+      return <DoubleSlitExperiment />;
     case "entanglement":
       return <EntanglementExperiment />;
     case "bell":

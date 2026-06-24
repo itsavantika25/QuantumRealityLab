@@ -322,6 +322,10 @@ export function MZIExperiment() {
 
           </div>
 
+          <div className="mt-4 flex-1">
+            <StateEvolution stages={stages} />
+          </div>
+
         </div>
 
 
@@ -368,8 +372,6 @@ export function MZIExperiment() {
       </div>
 
 
-
-      <StateEvolution stages={stages} />
 
     </div>
 

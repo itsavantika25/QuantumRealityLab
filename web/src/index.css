@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --lab-bg: #050505;
-  --lab-surface: #0a0a0f;
-  --lab-panel: rgba(10, 12, 20, 0.65);
-  --lab-border: rgba(255, 255, 255, 0.08);
-  --lab-primary: #00f2ff;
-  --lab-secondary: #2d5bff;
-  --lab-tertiary: #8a2be2;
-  --lab-detect: #39ff14;
-  --lab-muted: #8b949e;
-  --lab-text: #e6edf3;
+  --lab-bg: #0F172A;
+  --lab-surface: #1E293B;
+  --lab-panel: rgba(15, 23, 42, 0.82);
+  --lab-border: rgba(253, 224, 71, 0.10);
+  --lab-primary: #FDE047;
+  --lab-secondary: #0D9488;
+  --lab-tertiary: #94A3B8;
+  --lab-detect: #4ADE80;
+  --lab-muted: #64748B;
+  --lab-text: #F1F5F9;
 }
 
 @layer base {
@@ -30,116 +30,227 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  select,
-  input[type="number"],
-  input[type="text"] {
-    background-color: var(--lab-surface);
-    color: var(--lab-text);
-    border: 1px solid var(--lab-border);
-    border-radius: 0.375rem;
-  }
-
-  select option {
-    background-color: #0a0a0f;
-    color: var(--lab-text);
-  }
-
-  input[type="checkbox"] {
-    accent-color: var(--lab-primary);
-  }
-
   :focus-visible {
-    outline: 1px solid rgba(0, 242, 255, 0.6);
+    outline: 1px solid rgba(253, 224, 71, 0.5);
     outline-offset: 2px;
   }
 }
 
+/* ─── Custom Select / Dropdown ────────────────────────────────── */
 @layer components {
+  .lab-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--lab-surface);
+    color: var(--lab-text);
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    border-radius: 0.5rem;
+    padding: 0.375rem 2rem 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    font-family: Inter, system-ui, sans-serif;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 12px;
+  }
+
+  .lab-select:hover {
+    border-color: rgba(253, 224, 71, 0.25);
+  }
+
+  .lab-select:focus {
+    border-color: rgba(253, 224, 71, 0.45);
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.08);
+    outline: none;
+  }
+
+  .lab-select option {
+    background-color: #1E293B;
+    color: var(--lab-text);
+    padding: 0.5rem;
+  }
+
+  /* ─── Custom Checkbox / Toggle ─────────────────────────────── */
+  .lab-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 32px;
+    height: 18px;
+    border-radius: 9px;
+    background: rgba(100, 116, 139, 0.3);
+    border: 1px solid rgba(100, 116, 139, 0.35);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .lab-checkbox::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #64748B;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .lab-checkbox:checked {
+    background: rgba(253, 224, 71, 0.18);
+    border-color: rgba(253, 224, 71, 0.45);
+  }
+
+  .lab-checkbox:checked::after {
+    transform: translateX(14px);
+    background: #FDE047;
+    box-shadow: 0 0 6px rgba(253, 224, 71, 0.4);
+  }
+
+  .lab-checkbox:hover {
+    border-color: rgba(253, 224, 71, 0.3);
+  }
+
+  .lab-checkbox:focus-visible {
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.15);
+  }
+
+  /* Fallback for any remaining native checkboxes */
+  input[type="checkbox"]:not(.lab-checkbox) {
+    accent-color: var(--lab-primary);
+  }
+
+  select:not(.lab-select) {
+    appearance: none;
+    background-color: var(--lab-surface);
+    color: var(--lab-text);
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    border-radius: 0.5rem;
+    padding: 0.375rem 2rem 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 12px;
+  }
+
+  input[type="number"],
+  input[type="text"] {
+    background-color: var(--lab-surface);
+    color: var(--lab-text);
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    transition: border-color 0.2s ease;
+  }
+
+  input[type="number"]:focus,
+  input[type="text"]:focus {
+    border-color: rgba(253, 224, 71, 0.45);
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.08);
+    outline: none;
+  }
+
+  /* ─── Glass Panels ─────────────────────────────────────────── */
   .glass {
     border-radius: 0.5rem;
     border: 1px solid var(--lab-border);
     background: var(--lab-panel);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
   }
 
+  /* ─── Custom Scrollbar ─────────────────────────────────────── */
   .lab-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(0, 242, 255, 0.45) var(--lab-surface);
+    scrollbar-color: rgba(253, 224, 71, 0.25) var(--lab-surface);
   }
 
   .lab-scroll::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
 
   .lab-scroll::-webkit-scrollbar-track {
     background: var(--lab-surface);
-    border-radius: 4px;
+    border-radius: 3px;
   }
 
   .lab-scroll::-webkit-scrollbar-thumb {
-    background: rgba(0, 242, 255, 0.35);
-    border-radius: 4px;
-    border: 2px solid var(--lab-surface);
+    background: rgba(253, 224, 71, 0.2);
+    border-radius: 3px;
   }
 
   .lab-scroll::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 242, 255, 0.55);
+    background: rgba(253, 224, 71, 0.4);
   }
 
+  /* ─── Custom Slider ────────────────────────────────────────── */
   .lab-slider {
     -webkit-appearance: none;
     appearance: none;
-    height: 6px;
-    border-radius: 3px;
+    height: 4px;
+    border-radius: 2px;
     background: linear-gradient(
       to right,
       var(--lab-primary) 0%,
       var(--lab-primary) var(--pct, 50%),
-      rgba(255, 255, 255, 0.1) var(--pct, 50%),
-      rgba(255, 255, 255, 0.1) 100%
+      rgba(100, 116, 139, 0.2) var(--pct, 50%),
+      rgba(100, 116, 139, 0.2) 100%
     );
     outline: none;
+    cursor: pointer;
   }
 
   .lab-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: var(--lab-primary);
-    border: 2px solid var(--lab-bg);
-    box-shadow: 0 0 8px rgba(0, 242, 255, 0.4);
+    border: 3px solid var(--lab-bg);
+    box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.3), 0 2px 6px rgba(0, 0, 0, 0.4);
     cursor: grab;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .lab-slider::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.15), 0 2px 8px rgba(0, 0, 0, 0.5);
+    transform: scale(1.08);
   }
 
   .lab-slider::-webkit-slider-thumb:active {
     cursor: grabbing;
+    transform: scale(0.96);
   }
 
   .lab-slider::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: var(--lab-primary);
-    border: 2px solid var(--lab-bg);
-    box-shadow: 0 0 8px rgba(0, 242, 255, 0.4);
+    border: 3px solid var(--lab-bg);
+    box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.3), 0 2px 6px rgba(0, 0, 0, 0.4);
     cursor: grab;
   }
 
   .lab-slider::-moz-range-track {
-    height: 6px;
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.1);
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(100, 116, 139, 0.2);
   }
 
   .lab-slider::-moz-range-progress {
-    height: 6px;
-    border-radius: 3px;
+    height: 4px;
+    border-radius: 2px;
     background: var(--lab-primary);
   }
 
+  /* ─── Canvas 3D ────────────────────────────────────────────── */
   .canvas-3d {
     touch-action: none;
     cursor: grab;
@@ -149,32 +260,42 @@
     cursor: grabbing;
   }
 
+  /* ─── Buttons ──────────────────────────────────────────────── */
   .btn-primary {
-    border-radius: 0.375rem;
+    border-radius: 0.5rem;
     background-color: var(--lab-primary);
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    padding: 0.5rem 1.125rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
     color: var(--lab-bg);
-    transition: filter 0.15s ease;
+    letter-spacing: 0.01em;
+    transition: filter 0.15s ease, transform 0.1s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
 
   .btn-primary:hover {
-    filter: brightness(1.1);
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
   }
 
   .btn-secondary {
-    border-radius: 0.375rem;
-    border: 1px solid var(--lab-border);
-    background: rgba(255, 255, 255, 0.05);
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    background: rgba(30, 41, 59, 0.6);
+    padding: 0.5rem 1.125rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--lab-text);
-    transition: background 0.15s ease;
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
 
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(30, 41, 59, 0.9);
+    border-color: rgba(253, 224, 71, 0.2);
   }
 
   .btn-ghost {
@@ -188,18 +309,21 @@
   }
 
   .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(241, 245, 249, 0.05);
     color: var(--lab-text);
   }
 
+  /* ─── Panel Title ──────────────────────────────────────────── */
   .panel-title {
-    font-size: 11px;
+    font-family: Newsreader, Georgia, serif;
+    font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     color: var(--lab-muted);
   }
 
+  /* ─── Nav Tabs ─────────────────────────────────────────────── */
   .nav-tab {
     border-radius: 0.375rem;
     padding: 0.375rem 0.75rem;
@@ -211,22 +335,13 @@
   }
 
   .nav-tab:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(241, 245, 249, 0.05);
     color: var(--lab-text);
   }
 
   .nav-tab-active {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(253, 224, 71, 0.08);
     color: var(--lab-primary);
-  }
-
-  .lab-select {
-    background-color: var(--lab-surface);
-    color: var(--lab-text);
-    border: 1px solid var(--lab-border);
-    border-radius: 0.375rem;
-    padding: 0.25rem 0.5rem;
-    font-size: 0.75rem;
   }
 }
 

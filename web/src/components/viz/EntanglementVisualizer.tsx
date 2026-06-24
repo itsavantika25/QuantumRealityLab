@@ -56,7 +56,7 @@ export function EntanglementVisualizer({ entangled, alicePol, bobPol }: Props) {
         </div>
         <span className="text-[10px] text-lab-muted">Alice</span>
         {alicePol && (
-          <span className="font-mono text-[10px]" style={{ color: "#fb923c" }}>
+          <span className="font-mono text-[10px]" style={{ color: "#FDE047" }}>
             {alicePol}
           </span>
         )}
@@ -71,7 +71,7 @@ export function EntanglementVisualizer({ entangled, alicePol, bobPol }: Props) {
         </div>
         <span className="text-[10px] text-lab-muted">Bob</span>
         {bobPol && (
-          <span className="font-mono text-[10px]" style={{ color: "#fb923c" }}>
+          <span className="font-mono text-[10px]" style={{ color: "#FDE047" }}>
             {bobPol}
           </span>
         )}
