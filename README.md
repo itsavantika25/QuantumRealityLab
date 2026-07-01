@@ -1,4 +1,4 @@
-# Quantum Reality Lab
+# Quantum Lab Simulator
 
 A scientifically accurate, browser-based interactive quantum mechanics simulation platform for high-school and undergraduate learners.
 
